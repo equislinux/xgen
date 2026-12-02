@@ -1,0 +1,47 @@
+[workspace]
+members = ["crates/xgen-core", "crates/xgen"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-only"
+authors = ["X <x@xscriptor.com>"]
+repository = "https://github.com/equislinux/xgen"
+
+[workspace.dependencies]
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Time
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+# Filesystem
+tempfile = "3"
+walkdir = "2"
+fs2 = "0.4"
+
+# Archives and checksums
+tar = "0.4"
+flate2 = "1"
+zstd = "0.13"
+sha2 = "0.10"
+
+# Internal crates
+xgen-core = { path = "crates/xgen-core" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"

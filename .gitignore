@@ -1,0 +1,40 @@
+# Build and local artifacts
+/target/
+/.cargo/
+/.tmp/
+/dist/
+/coverage/
+*.profraw
+*.profdata
+lcov.info
+
+# Generated packages, images and bundles
+*.pkg.tar.*
+*.iso
+*.img
+x-gen-*.tar
+x-gen-*.tar.gz
+x-gen-*.tar.zst
+x-gen-*.tar.zst.gpg
+x-gen-*.sig
+*.log
+
+# Local environment and tool state
+.env
+.env.*
+.direnv/
+.cache/
+
+# Editor and OS noise
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Rust scratch files
+**/*.rs.bk
+
+# Local roadmap kept out of the repository for now
+/docs/ROADMAP.md
