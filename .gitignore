@@ -3,6 +3,8 @@
 /.cargo/
 /.tmp/
 /dist/
+/packaging/src/
+/packaging/pkg/
 /coverage/
 *.profraw
 *.profdata
