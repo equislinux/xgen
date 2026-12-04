@@ -80,8 +80,8 @@ newline. Field names and types match the Bash engine.
 
 Regular files only, no symlink following, no cross-filesystem traversal.
 Excluded names anywhere: `.pwd.lock`, `mtab`, `.updated`, `resolv.conf`,
-`adjtime`, `ld.so.cache`. Excluded paths: root `fstab`, `pacman.d/gnupg/*`,
-`libvirt/*`. Paths are sorted by raw bytes and hashed as GNU
+`adjtime`, `ld.so.cache`. Excluded paths: root `fstab`, `default/grub` (generation-specific boot cmdline),
+`pacman.d/gnupg/*`, `libvirt/*`. Paths are sorted by raw bytes and hashed as GNU
 `sha256sum`-style lines, matching the Bash implementation.
 
 ## Home state

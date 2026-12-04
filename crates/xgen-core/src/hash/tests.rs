@@ -20,6 +20,8 @@ fn ignores_volatile_paths() {
     let before = hash_tree(dir.path()).unwrap().unwrap();
     fs::write(dir.path().join("resolv.conf"), b"nameserver\n").unwrap();
     fs::write(dir.path().join("fstab"), b"root\n").unwrap();
+    fs::create_dir_all(dir.path().join("default")).unwrap();
+    fs::write(dir.path().join("default/grub"), b"cmdline\n").unwrap();
     fs::create_dir_all(dir.path().join("pacman.d/gnupg")).unwrap();
     fs::write(dir.path().join("pacman.d/gnupg/keyring"), b"key\n").unwrap();
     assert_eq!(before, hash_tree(dir.path()).unwrap().unwrap());
