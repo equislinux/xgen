@@ -1,0 +1,26 @@
+# Maintainer: Xscriptor <dev@xscriptor.com>
+pkgname=xgen
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Rust system and home generation manager for X Linux"
+arch=('x86_64')
+url="https://github.com/equislinux/xgen"
+license=('GPL-3.0-only')
+options=('!debug')
+depends=('glibc' 'btrfs-progs' 'coreutils' 'tar' 'util-linux')
+optdepends=('gnupg: signed and encrypted bundles' 'zstd: zstd-compressed bundles')
+makedepends=('cargo' 'gcc' 'rust')
+source=()
+md5sums=()
+
+build() {
+    cd "$startdir/.."
+    env -u LDFLAGS -u CFLAGS -u CXXFLAGS cargo build --release --locked -p xgen
+}
+
+package() {
+    local src="$startdir/.."
+    install -Dm755 "$src/target/release/xgen" "$pkgdir/usr/bin/xgen"
+    install -Dm644 "$src/LICENSE" "$pkgdir/usr/share/licenses/xgen/LICENSE"
+    install -Dm644 "$src/README.md" "$pkgdir/usr/share/doc/xgen/README.md"
+}

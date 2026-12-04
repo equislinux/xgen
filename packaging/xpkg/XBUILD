@@ -1,0 +1,36 @@
+[package]
+name = "xgen"
+version = "0.1.0"
+release = 1
+description = "Rust system and home generation manager for X Linux"
+url = "https://github.com/equislinux/xgen"
+license = ["GPL-3.0-only"]
+arch = ["x86_64"]
+
+[dependencies]
+depends = ["glibc", "btrfs-progs", "coreutils", "tar", "util-linux"]
+makedepends = ["cargo", "gcc", "rust"]
+optdepends = ["gnupg: signed and encrypted bundles", "zstd: zstd-compressed bundles"]
+
+[source]
+urls = []
+
+[build]
+prepare = """
+REPO_ROOT="$(cd "$startdir/../.." && pwd)"
+rm -rf "$SRCDIR/xgen-src"
+mkdir -p "$SRCDIR/xgen-src"
+cp -a "$REPO_ROOT/Cargo.toml" "$REPO_ROOT/Cargo.lock" "$REPO_ROOT/LICENSE" "$REPO_ROOT/README.md" "$REPO_ROOT/crates" "$REPO_ROOT/docs" "$SRCDIR/xgen-src/"
+"""
+
+build = """
+cd "$SRCDIR/xgen-src"
+env -u LDFLAGS -u CFLAGS -u CXXFLAGS cargo build --release --locked -p xgen
+"""
+
+package = """
+cd "$SRCDIR/xgen-src"
+install -Dm755 target/release/xgen "$PKGDIR/usr/bin/xgen"
+install -Dm644 LICENSE "$PKGDIR/usr/share/licenses/xgen/LICENSE"
+install -Dm644 README.md "$PKGDIR/usr/share/doc/xgen/README.md"
+"""
