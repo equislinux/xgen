@@ -51,6 +51,11 @@ wired into the `x-scripts` package, ISO payload or published repositories.
 
 ### Fixed
 
+- The `/etc` drift hash ignores the generation-specific `/etc/default/grub`
+  rewrite, matching the existing `/etc/fstab` treatment.
+- Package capture honors the package manager that invoked a hook
+  (`X_PKG_BACKEND`), so pacman transactions are not hidden by a stale xpm
+  mirror on the pacman backend.
 - Generation ids are validated and bounded before any path is built.
 - Imported manifest ids are validated before snapshot or metadata writes.
 - Bundle extraction rejects absolute paths, parent components and unsafe

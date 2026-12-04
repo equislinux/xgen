@@ -71,7 +71,10 @@ fn is_excluded(relative: &Path) -> bool {
         }
     }
     let bytes = relative.as_os_str().as_bytes();
-    bytes == b"fstab" || bytes.starts_with(b"pacman.d/gnupg/") || bytes.starts_with(b"libvirt/")
+    bytes == b"fstab"
+        || bytes == b"default/grub"
+        || bytes.starts_with(b"pacman.d/gnupg/")
+        || bytes.starts_with(b"libvirt/")
 }
 
 #[cfg(test)]
